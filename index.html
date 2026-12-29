@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>TIDELINE — See your berth before you book</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- WebGL canvas or static fallback -->
+      <canvas id="scene-canvas" aria-label="3D view of the Tideline train crossing the sea bridge"></canvas>
+      <div id="fallback-backdrop" class="fallback-backdrop" hidden></div>
+
+      <!-- Subtle readability scrims (adaptive to hour/view) -->
+      <div id="scrim-top" class="scrim-top"></div>
+      <div id="scrim-bottom" class="scrim-bottom"></div>
+
+      <!-- Projected 3D world labels (coaches in train view, berth tags in coach/inside/form) -->
+      <div id="world-labels" class="world-labels" aria-hidden="false"></div>
+
+      <!-- UI Overlay Root -->
+      <div id="ui-root" class="ui-root"></div>
+
+      <!-- Toast notifications (e.g. berth taken by another passenger, saved ticket) -->
+      <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+      <!-- Opening Waterline Curtain -->
+      <div id="opening" class="opening" aria-label="Loading Tideline">
+        <div class="opening-half opening-top">
+          <div class="opening-brand-wrap">
+            <h1 class="opening-brand">TIDELINE</h1>
+          </div>
+        </div>
+        <div class="opening-line-track">
+          <div id="opening-line" class="opening-line"></div>
+        </div>
+        <div class="opening-half opening-bottom">
+          <div class="opening-reflection-wrap" aria-hidden="true">
+            <div class="opening-brand opening-reflection">TIDELINE</div>
+          </div>
+          <p id="opening-caption" class="opening-caption">Chennai Egmore · Rameswaram</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
